@@ -3045,3 +3045,62 @@ i = 10
 I = (pixels * i) / 8
 print((I + 1024) / 1024)
 '''
+
+
+# Условие: Найдите все натуральные числа на отрезке от 193679 до 193734
+# включительно, которые
+# являются произведением трёх попарно различных простых чисел.
+# Для каждого результата
+# запишите в отдельной строке сначала найденное число, затем наибольший простой
+# множитель. Строки расположите по возрастанию найденных чисел.
+
+
+def divisors(x):
+    d = []
+    for j in range(1, int(x**0.5)+1):
+        if x % j == 0:
+            d += [j, x // j]
+    return sorted(set(d))
+
+from itertools import product
+for x in range(193679, 193734+1):
+    d = [j for j in divisors(x) if len(divisors(j)) == 2]
+    if len(d) > 0:
+        if any(p[0] * p[1] * p[2] == x for p in product(d, repeat=3)):
+            print(x, max(d))
+
+
+def is_prime(x):
+    if x <= 1:
+        return False
+    for i in range(2, int(x ** 0.5) + 1):
+        if x % i == 0:
+            return False
+    return True
+primes = []
+for i in range(2, 193735):
+    if is_prime(i):
+        primes.append(i)
+Res = []
+for i in range(len(primes)):
+    p1 = primes[i]
+    if p1 * 2 * 3 > 193734:
+        break
+    for j in range(i + 1, len(primes)):
+        p2 = primes[j]
+        if p1 * p2 * 2 > 193734:
+            break
+        for k in range(j + 1, len(primes)):
+            p3 = primes[k]
+            chislo = p1 * p2 * p3
+            if chislo > 193734:
+                break
+            if 193679 <= chislo <= 193734:
+                Res.append((chislo, p3))
+for x in sorted(Res):
+    print(x)
+
+
+
+
+
