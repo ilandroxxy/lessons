@@ -6,202 +6,97 @@
 # #
 # region Урок: ********************************************************************
 
+
+'''
+print('1 2 3 4 5 6 7 8')
+from itertools import permutations
+table = '15 16 17 23 28 32 34 38 43 46 47 51 56 58 61 64 65 71 74 82 83 85'
+graph = 'AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
+for p in permutations('ABCDEFGH'):
+    new_table = table
+    for i in range(1, 8+1):
+        new_table = new_table.replace(str(i), p[i-1])
+    if sorted(graph.split()) == sorted(new_table.split()):
+        print(*p)
+'''
+# 1 2 3 4 5 6 7 8
+# H G F B A E C D
+
+
+
+
+# s1 = 'AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
+# s2 = 'DA AD AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
+
+# print('AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'.split())
 #
-# № 21718 ЕГКР 19.04.25(Уровень: Базовый)
-# Назовём маской числа последовательность цифр, в которой также
-# могут встречаться следующие символы:
-# - символ «?» означает ровно одну произвольную цифру;
-# - символ «*» означает любую последовательность произвольной длины;
-# в том числе «*» может задавать и пустую последовательность.
-#
-# Среди натуральных чисел, не превышающих 10**10, найдите все числа,
-# соответствующие маске 4*4736*1, которые делятся на 7993 без остатка.
-# В ответе запишите в первом столбце таблицы все найденные числа
-# в порядке возрастания, а во втором столбце - соответствующие им результаты
-# деления этих чисел на 7993.
+
+
+# i    0    1    2    3    4    5    6    7
+# i+1  1    2    3    4    5    6    7    8
+#    ('H', 'G', 'F', 'E', 'D', 'C', 'B', 'A')
+
+# new_table = 15 16 17 23 28 32 34 38 43 46 47 51 56 58 61 64 65 71 74 82 83 85
+# new_table = H5 H6 H7 23 28 32 34 38 43 46 47 5H 56 58 6H 64 65 7H 74 82 83 85
+# new_table = H5 H6 H7 G3 G8 3G 34 38 43 46 47 5H 56 58 6H 64 65 7H 74 8G 83 85
+# new_table = H5 H6 H7 GF G8 FG 34 F8 43 46 47 5H 56 58 6H 64 65 7H 74 8G 8F 85
+# new_table = H5 H6 H7 GF G8 FG 3E F8 E3 E6 E7 5H 56 58 6H 64 65 7H 7E 8G 8F 85
+# new_table = HD H6 H7 GF G8 FG 3E F8 E3 E6 E7 DH D6 58 6H 64 6D 7H 7E 8G 8F 8D
+# new_table = HD H6 H7 GF G8 FG 3E F8 E3 E6 E7 DH D6 58 6H 64 6D 7H 7E 8G 8F 8D
+
+# new_table == graph
+
+
+# № 31209 Резерв 22.06.26(Уровень: Базовый)
 '''
-from fnmatch import *
-for x in range(7993, 10**10, 7993):
-    if fnmatch(str(x), '4*4736*1'):
-        print(x, x // 7993)
-
+print('1 2 3 4 5 6 7')
+from itertools import permutations
+table = '13 16 17 23 24 26 31 32 34 42 43 47 56 57 61 62 65 71 74 75'
+graph = 'AF FA AC CA AD DA DG GD DE ED GC CG GE EG EB BE CB BC BF FB'
+for p in permutations('ABCDEFG'):
+    new_table = table
+    for i in range(1, 7+1):
+        new_table = new_table.replace(str(i), p[i-1])
+    if sorted(graph.split()) == sorted(new_table.split()):
+        print(*p)
 '''
+# 1 2 3 4 5 6 7
+# C D G E F A B
+'# C E G D F B A'
 
+
+# № 31139 Основная волна 19.06.26(Уровень: Базовый)
 '''
-def divisors(x):
-    d = []
-    for j in range(2, int(x**0.5)+1):  # не считая самого числа
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-print(divisors(24))  # [2, 3, 4, 6, 8, 12]
-
-def divisors(x):
-    d = []
-    for j in range(1, int(x**0.5)+1):
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-print(divisors(24))  # [1, 2, 3, 4, 6, 8, 12, 24]
-'''
-
-
-# № 21422 Досрочная волна 2025(Уровень: Базовый)
-# Напишите программу, которая перебирает целые числа, бóльшие 1 125 000,
-# в порядке возрастания и ищет среди них такие, у которых
-# есть натуральный делитель, оканчивающийся на цифру 7 и не равный
-# ни самому числу, ни числу 7. В ответе запишите в первой строке таблицы
-# первые пять найденных чисел в порядке возрастания, а во втором столбце
-# – наименьший делитель для каждого из них, оканчивающийся цифрой 7,
-# не равный ни самому числу, ни числу 7.
-'''
-def divisors(x):
-    d = []
-    for j in range(1, int(x**0.5)+1):
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-cnt = 0
-for x in range(1_125_000+1, 10**10):
-    d = [j for j in divisors(x) if j % 10 == 7 and j != x and j != 7]
-    if len(d) > 0:
-        print(x, min(d))
-        cnt += 1
-        if cnt == 5:
-            break
-'''
-
-# № 21909 Открытый вариант 2025(Уровень: Базовый)
-# Пусть R – сумма всех различных натуральных делителей целого числа.
-# Напишите программу, которая перебирает целые числа, бо́льшие 500 000,
-# в порядке возрастания и ищет среди них такие, для которых
-# значение R оканчивается на цифру 6. В ответе запишите в первом столбце
-# таблицы первые пять найденных чисел в порядке возрастания,
-# а во втором столбце – пять соответствующих этим числам значений R.
-'''
-def divisors(x):
-    d = []
-    for j in range(1, int(x**0.5)+1):
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-cnt = 0
-for x in range(500_000+1, 10**10):
-    d = divisors(x)
-    if len(d) > 0:
-        R = sum(d)
-        if R % 10 == 6:
-            print(x, R)
-            cnt += 1
-            if cnt == 5:
-                break
+print('1 2 3 4 5 6 7')
+from itertools import permutations
+table = '14 17 23 25 32 34 36 41 43 46 52 56 57 63 64 65 71 75'
+graph = 'AC CA CF FC FA AF AE EA EB BE BG GB GC CG GD DG DF FD'
+for p in permutations('ABCDEFG'):
+    new_table = table
+    for i in range(1, 7 + 1):
+        new_table = new_table.replace(str(i), p[i - 1])
+    if sorted(graph.split()) == sorted(new_table.split()):
+        print(*p)
 '''
 
 
-# № 23282 Основная волна 11.06.25(Уровень: Средний)
-# Пусть М - сумма минимального и максимального простых натуральных
-# делителей целого числа, не считая самого числа. Если таких делителей
-# у числа нет, то значение М считается равным нулю.
-# Напишите программу, которая перебирает целые числа, большие 5 400 000,
-# в порядке возрастания и ищет среди них такие, для которых М больше 60 000
-# и является палиндромом, т.е. одинаково читается слева направо и справа налево.
-# В ответе запишите в первом столбце
-'''
-def divisors(x):
-    d = []
-    for j in range(2, int(x**0.5)+1):  # не считая самого числа
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
+# № 31108 Основная волна 18.06.26(Уровень: Базовый)
 
-cnt = 0
-for x in range(5_400_000+1, 10**10):
-    d = [j for j in divisors(x) if len(divisors(j)) == 0]
-    if len(d) > 0:
-        M = min(d) + max(d)
-        if M > 60_000:
-            if str(M) == str(M)[::-1]:
-                print(x, M)
-                cnt += 1
-                if cnt == 5:
-                    break
-'''
-
-
-# № 24896 (Уровень: Базовый)
-# Пусть S – суммых натуральа всех простных делителей целого числа,
-# не считая самого числа. Если таких делителей у числа нет, то считаем
-# значение S равным нулю.
-# Напишите программу, которая перебирает целые числа, меньшие 1 475 000,
-# в порядке убывания и ищет среди них такие, для которых значение S
-# не равно нулю, не больше 42 000 и кратно 6. В ответе запишите первые
-# пять найденных чисел в порядке убывания, справа от них соответвующие значения S.
-'''
-def divisors(x):
-    d = []
-    for j in range(2, int(x**0.5)+1):  # не считая самого числа
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-cnt = 0
-for x in range(1_475_000-1, -1, -1):
-    d = [j for j in divisors(x) if len(divisors(j)) == 0]
-    if len(d) > 0:
-        s = sum(d)
-        if s <= 42_000 and s % 6 == 0:
-            print(x, s)
-            cnt += 1
-            if cnt == 5:
-                break
-'''
-
-
-
-# № 23207 Основная волна 10.06.25(Уровень: Средний)
-# Напишите программу, которая перебирает целые числа, большие 1 324 727,
-# в порядке возрастания и ищет среди них числа, представленные в виде
-# произведения ровно двух простых множителей, не обязательно различных,
-# каждый из которых содержит в своей записи ровно одну цифру 5.
-# В ответе в первом столбце таблицы запишите первые 5 найденных чисел
-# в порядке возрастания, а во втором столбце - для каждого из чисел
-# наибольший из соответствующих им найденных множителей.
-'''
-def divisors(x):
-    d = []
-    for j in range(1, int(x**0.5)+1):
-        if x % j == 0:
-            d.append(j)
-            d.append(x // j)
-    return sorted(set(d))
-
-cnt = 0
-from itertools import product
-for x in range(1_324_727+1, 10**10):
-    d = [j for j in divisors(x) if len(divisors(j)) == 2 and str(j).count('5') == 1]
-    if len(d) > 0:
-        if any(p[0] * p[1] == x for p in product(d, repeat=2)):
-            print(x, max(d))
-            cnt += 1
-            if cnt == 5:
-                break
-'''
-
+print('1 2 3 4 5 6 7 8')
+from itertools import permutations
+table = '12 15 18 21 27 35 36 46 48 51 53 58 63 64 67 72 76 81 84 85'
+graph = 'AC CA AG GA AD DA GE EG EF FE FH HF DH HD HB BH BC CB GC CG'
+for p in permutations('ABCDEFGH'):
+    new_table = table
+    for i in range(1,8+1):
+        new_table = new_table.replace(str(i),p[i -1])
+    if sorted(graph.split()) == sorted(new_table.split()):
+       print(*p)
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [2, 5, 13, 14, 15, 16, 23, 19-21, 25]
+# ФИПИ = [1, 2, 5, 13, 14, 15, 16, 23, 19-21, 25]
 # КЕГЭ = []
 # todo на следующем уроке: 8, 9, 17, 24
 # Степан и Дамир
