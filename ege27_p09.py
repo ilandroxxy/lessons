@@ -8,90 +8,184 @@
 
 
 '''
-print('1 2 3 4 5 6 7 8')
+from itertools import product, permutations
+
+for p in product('abc', repeat=2):
+    word = ''.join(p)
+    print(p, word)
+    # ('a', 'a') aa
+    # ('a', 'b') ab
+    # ('a', 'c') ac
+    # ('b', 'a') ba
+    # ('b', 'b') bb
+    # ('b', 'c') bc
+    # ('c', 'a') ca
+    # ('c', 'b') cb
+    # ('c', 'c') cc
+
+print('-------')
+
+for p in permutations('abc', r=2):
+    word = ''.join(p)
+    print(p, word)
+    # ('a', 'b') ab
+    # ('a', 'c') ac
+    # ('b', 'a') ba
+    # ('b', 'c') bc
+    # ('c', 'a') ca
+    # ('c', 'b') cb
+'''
+
+
+
+
+# Первый прототип
+
+# № 23746 Демоверсия 2026(Уровень: Базовый)
+# Все пятибуквенные слова, составленные из букв С, Т, Р, О, К, А,
+# записаны в алфавитном порядке и пронумерованы.
+# 1. ААААА
+# 2. ААААК
+# 3. ААААО
+# 4. ААААР
+# 5. ААААС
+# 6. ААААТ
+# Определите, под каким номером в этом списке стоит
+# последнее слово с чётным номером, которое не начинается
+# с букв А, С или Т и при этом содержит в своей записи
+# ровно две буквы О.
+'''
+n = 0
+R = []
+from itertools import product
+for p in product(sorted('СТРОКА'), repeat=5):
+    word = ''.join(p)
+    n += 1
+    if n % 2 == 0:
+        if word[0] not in 'АСТ':
+            if word.count('О') == 2:
+                R.append(n)
+print(max(R))
+'''
+
+
+# № 23192 Основная волна 10.06.25(Уровень: Базовый)
+# Все шестибуквенные слова, составленные из букв Т, Е, О, Р, И, Я,
+# записаны в алфавитном порядке и пронумерованы.
+# Вот начало списка:
+# 1. EEEEEE
+# 2. ЕЕЕЕЕИ
+# 3. EEEEEO
+# 4. EEEEEP
+# 5. EEEEET
+# 6. ЕЕЕЕЕЯ
+# Определите, под каким номером в этом списке стоит последнее
+# слово с нечётным номером, которое не начинается
+# с букв Р, Т или Я и при этом содержит в своей записи
+# не менее двух букв И.
+'''
+n = 0
+R = []
+from itertools import product
+for p in product(sorted('ТЕОРИЯ'), repeat=6):
+    word = ''.join(p)
+    n += 1
+    if n % 2 != 0:
+        if word[0] not in 'РТЯ':
+            if word.count('И') >= 2:
+                R.append(n)
+print(max(R))
+'''
+
+
+# № 21703 ЕГКР 19.04.25(Уровень: Базовый)
+# Все шестибуквенные слова, в составе которых могут быть
+# только буквы П, О, Б, Е, Д, А, записаны в алфавитном
+# порядке и пронумерованы начиная с 1.
+# Ниже приведено начало списка.
+# 1. AAAAAA
+# 2. АААААБ
+# 3. АААААД
+# 4. AAAAAE
+# 5. АААААО
+# 6. АААААП
+# ...
+# Определите последний чётный номер слова, которое
+# начинается с буквы О и в котором каждая буква встречается
+# ровно один раз.
+'''
+n = 0
+R = []
+from itertools import product
+for p in product(sorted('ПОБЕДА'), repeat=6):
+    word = ''.join(p)
+    n += 1
+    if n % 2 == 0:
+        if word[0] == 'О':
+            # copied1 = [x for x in word if word.count(x) == 1]
+            # if len(copied1) == len(word):
+            if len(word) == len(set(word)):
+                R.append(n)
+print(max(R))
+'''
+
+
+
+
+# Второй прототип
+
+# № 21407 Досрочная волна 2025(Уровень: Базовый)
+'''
+cnt = 0
+from itertools import product
+for p in product('ДГИАШЭ', repeat=5):
+    word = ''.join(p)
+    if word[0] not in 'ИАЭ':
+        if word[-1] in 'ИАЭ':
+            cnt += 1
+print(cnt)
+'''
+
+
+
+
+# № 5218 (Уровень: Базовый)
+'''
+cnt = 0
+from itertools import product
+for p in product('АРБУЗ', repeat=6):
+    word = ''.join(p)
+    if word.count('А') == 3:
+        if 'АА' in word and 'ААА' not in word:
+            cnt += 1
+print(cnt)
+'''
+
+
+# № 4957 (Уровень: Базовый)
+'''
+R = []
 from itertools import permutations
-table = '15 16 17 23 28 32 34 38 43 46 47 51 56 58 61 64 65 71 74 82 83 85'
-graph = 'AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
-for p in permutations('ABCDEFGH'):
-    new_table = table
-    for i in range(1, 8+1):
-        new_table = new_table.replace(str(i), p[i-1])
-    if sorted(graph.split()) == sorted(new_table.split()):
-        print(*p)
-'''
-# 1 2 3 4 5 6 7 8
-# H G F B A E C D
+for p in permutations('АНАСТАСИЯ', r=9):
+    word = ''.join(p)
+    w = word
+    for x in 'АИЯ':
+        w = w.replace(x, '*')
+    for x in 'СТН':
+        w = w.replace(x, '+')
+    if ('+++' in w) + ('***' in w) in (0, 1):
+        R.append(word)
+print(len(set(R)))
 
 
-
-
-# s1 = 'AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
-# s2 = 'DA AD AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'
-
-# print('AD DA AE EA AH HA HE EH HC CH EB BE CB BC BF FB FD DF FG GF GD DG'.split())
-#
-
-
-# i    0    1    2    3    4    5    6    7
-# i+1  1    2    3    4    5    6    7    8
-#    ('H', 'G', 'F', 'E', 'D', 'C', 'B', 'A')
-
-# new_table = 15 16 17 23 28 32 34 38 43 46 47 51 56 58 61 64 65 71 74 82 83 85
-# new_table = H5 H6 H7 23 28 32 34 38 43 46 47 5H 56 58 6H 64 65 7H 74 82 83 85
-# new_table = H5 H6 H7 G3 G8 3G 34 38 43 46 47 5H 56 58 6H 64 65 7H 74 8G 83 85
-# new_table = H5 H6 H7 GF G8 FG 34 F8 43 46 47 5H 56 58 6H 64 65 7H 74 8G 8F 85
-# new_table = H5 H6 H7 GF G8 FG 3E F8 E3 E6 E7 5H 56 58 6H 64 65 7H 7E 8G 8F 85
-# new_table = HD H6 H7 GF G8 FG 3E F8 E3 E6 E7 DH D6 58 6H 64 6D 7H 7E 8G 8F 8D
-# new_table = HD H6 H7 GF G8 FG 3E F8 E3 E6 E7 DH D6 58 6H 64 6D 7H 7E 8G 8F 8D
-
-# new_table == graph
-
-
-# № 31209 Резерв 22.06.26(Уровень: Базовый)
-'''
-print('1 2 3 4 5 6 7')
-from itertools import permutations
-table = '13 16 17 23 24 26 31 32 34 42 43 47 56 57 61 62 65 71 74 75'
-graph = 'AF FA AC CA AD DA DG GD DE ED GC CG GE EG EB BE CB BC BF FB'
-for p in permutations('ABCDEFG'):
-    new_table = table
-    for i in range(1, 7+1):
-        new_table = new_table.replace(str(i), p[i-1])
-    if sorted(graph.split()) == sorted(new_table.split()):
-        print(*p)
-'''
-# 1 2 3 4 5 6 7
-# C D G E F A B
-'# C E G D F B A'
-
-
-# № 31139 Основная волна 19.06.26(Уровень: Базовый)
-'''
-print('1 2 3 4 5 6 7')
-from itertools import permutations
-table = '14 17 23 25 32 34 36 41 43 46 52 56 57 63 64 65 71 75'
-graph = 'AC CA CF FC FA AF AE EA EB BE BG GB GC CG GD DG DF FD'
-for p in permutations('ABCDEFG'):
-    new_table = table
-    for i in range(1, 7 + 1):
-        new_table = new_table.replace(str(i), p[i - 1])
-    if sorted(graph.split()) == sorted(new_table.split()):
-        print(*p)
+s = '2112211212'
+s = s.replace('2', '+')
+print(s)  # +11++11+1+
 '''
 
 
-# № 31108 Основная волна 18.06.26(Уровень: Базовый)
+# Третий прототип
 
-print('1 2 3 4 5 6 7 8')
-from itertools import permutations
-table = '12 15 18 21 27 35 36 46 48 51 53 58 63 64 67 72 76 81 84 85'
-graph = 'AC CA AG GA AD DA GE EG EF FE FH HF DH HD HB BH BC CB GC CG'
-for p in permutations('ABCDEFGH'):
-    new_table = table
-    for i in range(1,8+1):
-        new_table = new_table.replace(str(i),p[i -1])
-    if sorted(graph.split()) == sorted(new_table.split()):
-       print(*p)
 
 # endregion Урок: *************************************************************
 # #

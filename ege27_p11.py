@@ -6,153 +6,170 @@
 # #
 # region Урок: ********************************************************************
 
-# s - это изначальное кол-во камней в куче
 
-# n - кол-во шагов нашей игры
-# n = 1: Петя перавый ход
-# n = 2: Ваня первый ход
-# n = 3: Петя второй ход
-# n = 4: Ваня второй ход
-
-# № 21714 ЕГКР 19.04.25(Уровень: Базовый)
-# 1 куча: s+2, s+5, s*2 | s>=128 | 1 < s < 127
+# Переводы в различные системы счисления
 '''
-def F(s, n):
-    if s >= 128:
-        return n % 2 == 0
-    if n == 0:
-        return 0
-    h = [F(s+2, n-1), F(s+5, n-1), F(s*2, n-1)]
-    return any(h) if (n - 1) % 2 == 0 else all(h)
-    return any(h) if (n - 1) % 2 == 0 else any(h)
+n = 8          # i 012345
+print(bin(n))  #  '0b1000'
+print(bin(n)[2:])  # '1000'
 
-print(19, [s for s in range(2, 127) if F(s, n=2)])
-print(20, [s for s in range(2, 127) if F(s, n=3) and not F(s, n=1)])
-print(21, [s for s in range(2, 127) if F(s, n=4) and not F(s, n=2)])
-'''
+n = 100_000
+
+print(bin(n)[2:])  # 11000011010100000 - двоичная система счисления
+print(f'{n:b}')  # 11000011010100000
+print(int('11000011010100000', 2))  # 100000
+
+print(oct(n)[2:])  # 303240 - восмеричная система счисления
+print(f'{n:o}')  # 303240
+print(int('303240', 8))  # 100000
+
+print(hex(n)[2:])  # 186a0 - 16-ю систему счисления
+print(f'{n:x}')  # 186a0
+print(int('186a0', 16))  # 100000
+# ValueError: int() base must be >= 2 and <= 36, or 0
 
 
-# № 19251 ЕГКР 21.12.24(Уровень: Базовый)
-# 1 куча | s+3, s+6, s*3 | s >= 132 | 1 ≤ s ≤ 131
-'''
-def F(s, n):
-    if s >= 132:
-        return n % 2 == 0
-    if n == 0:
-        return 0
-    h = [F(s+3, n-1), F(s+6, n-1), F(s*3, n-1)]
-    return any(h) if (n - 1) % 2 == 0 else all(h)
-    return any(h) if (n - 1) % 2 == 0 else any(h)
+# 10-я: 0 1 2 3 4 5 6 7 8 9
+# 2-я: 0 1
+# 8-я: 0 1 2 3 4 5 6 7
+# 16-я: 0 1 2 3 4 5 6 7 8 9 A B C D E F
 
-print(19, [s for s in range(1, 131+1) if F(s, n=2)])
-print(20, [s for s in range(1, 131+1) if F(s, n=3) and not F(s, n=1)])
-print(21, [s for s in range(1, 131+1) if F(s, n=4) and not F(s, n=2)])
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+print(alp[:2])  # ['0', '1']
+print(alp[:8])  # ['0', '1', '2', '3', '4', '5', '6', '7']
+print(alp[:16])  # ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
 '''
 
 
-# № 17875 Демоверсия 2025(Уровень: Базовый)
-# 1 куча: s-2, s-5, s/3 до меньшего | s <= 19 | s ≥ 20
+# Универсальная функция перевода в различные системы счисления
 '''
-from math import ceil, floor
-def F(s, n):
-    if s <= 19:
-        return n % 2 == 0
-    if n == 0:
-        return 0
-    h = [F(s-2, n-1), F(s-5, n-1), F(floor(s/3), n-1)]
-    return any(h) if (n - 1) % 2 == 0 else all(h)
-    return any(h) if (n - 1) % 2 == 0 else any(h)
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
 
-print(19, [s for s in range(20, 1000) if F(s, n=2) ])
-print(20, [s for s in range(20, 1000) if F(s, n=3) and not F(s, n=1)])
-print(21, [s for s in range(20, 1000) if F(s, n=4) and not F(s, n=2)])
-'''
+n = 100_000
 
+print(bin(n)[2:])  # 11000011010100000 - двоичная система счисления
+print(convert(n, 2))  # 11000011010100000
 
-# 2 кучи: a+1, s+1, a*2, s*2 | a+s>=211 | a = 17 | 1 < s ≤193
+print(convert(n, 3))  # 12002011201
+print(convert(n, 5))  # 11200000
 
-# № 27774 Апробация 04.03.26(Уровень: Базовый)
-# 2 кучи: a+1, s+1, a*2, s*2 | a+s>=207 | a = 17 | 1 < s ≤ 189
+print(oct(n)[2:])  # 303240 - восмеричная система счисления
+print(convert(n, 8))  # 303240
 
-# № 31227 Резерв 22.06.26(Уровень: Базовый)
-# 2 кучи: a-3, s-3, a/3, s/3 до меньшего | a+s<=53 | a = 19 | s >= 35
-'''
-from math import ceil, floor
-def F(a, s, n):
-    if a + s <= 53:
-        return n % 2 == 0
-    if n == 0:
-        return 0
-    h = [F(a-3, s, n-1), F(a, s-3, n-1), F(floor(a/3), s, n-1), F(a, floor(s/3), n-1),]
-    return any(h) if (n - 1) % 2 == 0 else all(h)
-    return any(h) if (n - 1) % 2 == 0 else any(h)
-
-print(19, [s for s in range(35, 1000) if F(19, s, n=2)])
-print(20, [s for s in range(35, 1000) if F(19, s, n=3) and not F(19, s, n=1)])
-print(21, [s for s in range(35, 1000) if F(19, s, n=4) and not F(19, s, n=2)])
+print(hex(n)[2:])  # 186a0 - 16-ю систему счисления
+print(convert(n, 16))  # 186A0
 '''
 
 
-# № 22437 (Уровень: Базовый)
-# (Л. Шастин). Два игрока, Петя и Ваня, играют в следующую игру.
-# Перед игроками лежит куча камней. Игроки ходят по очереди,
-# первый ход делает Петя. За один ход игрок может:
-# - добавить в кучу 4 камня;
-# - добавить в кучу 7 камней;
-# - увеличить количество камней в куче в 4 раза.
-# Игра завершается в тот момент, когда количество камней в куче
-# становится не менее 471. Победителем считается игрок, сделавший последний ход,
-# т.е. первым получивший кучу из 471 или более камней.
-# В начальный момент в куче было S камней; 1 ≤S≤ 470.
 
-# 1 куча / s + 4, s + 7, s * 4 / s >= 471 / 1 <= s <= 470
+#
+# № 31502 Демоверсия 2027(Уровень: Базовый)
 '''
-def F(s, n):
-    if s >= 471:
-        return n % 2 == 0
-    if n == 0:
-        return 0
-    h = [F(s + 4, n - 1), F(s + 7, n - 1), F(s * 4, n - 1)]
-    return any(h) if (n - 1) % 2 == 0 else all(h)
-    return any(h) if (n - 1) % 2 == 0 else any(h)
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
 
-print(19, [s for s in range(1, 470 + 1) if F(s, n=2)])
-print(20, [s for s in range(1, 470 + 1) if F(s, n=3) and not F(s, n=1)])
-print(21, [s for s in range(1, 470 + 1) if F(s, n=4) and not F(s, n=2)])
-'''
-
-
-# № 21905 Открытый вариант 2025(Уровень: Базовый)
-# Два игрока, Петя и Ваня, играют в следующую игру.
-# Перед игроками лежит куча камней. Игроки ходят по очереди, первый ход делает Петя.
-# За один ход игрок может добавить в кучу один или четыре камня либо увеличить
-# количество камней в куче в три раза. Для того чтобы делать ходы, у каждого
-# игрока есть неограниченное количество камней.
-# Игра завершается в тот момент, когда количество камней в куче становится не менее 67.
-# Победителем считается игрок, сделавший последний ход, т.е. первым получивший
-# кучу, состоящую из 67 или более камней.
-# В начальный момент в куче было S камней; 1 ≤ S ≤ 66.
-'''
-# 1 куча: s+1, s+4, s*3| s>=67 | 1<= s <= 66
-def F(s,n):
-    if s >= 67:
-        return n % 2 ==0
-    if n == 0:
-        return 0
-    h= [F(s+1, n-1), F(s+4, n-1), F(s*3, n-1)]
-    return any(h) if (n-1)% 2 == 0 else all (h)
-    return any(h) if (n-1)% 2 == 0 else any (h)
-
-print (19,[s for s in range (1,66+1) if F(s, n=2)])
-print (20,[s for s in range (1,66+1) if F(s, n=3) and not F(s,n=1)])
-print (21,[s for s in range (1,66+1) if F(s, n=4) and not F(s,n=2)])
+RES = []
+for n in range(1, 10000):
+    # n2 = bin(n)[2:]
+    # n2 = f'{n:b}'
+    n2 = convert(n, 2)
+    if n % 2 == 0:
+        n2 = '11' + n2 + '11'
+    else:
+        n2 = '1' + n2 + '00'
+    r = int(n2, 2)
+    if r > 95:
+        RES.append(r)
+print(min(RES))
 '''
 
+
+# № 31351 Пересдача 08.07.26(Уровень: Базовый)
+'''
+RES = []
+for n in range(1, 10000):
+    n2 = bin(n)[2:]  # '1010101010'.count('1') -> 5
+    if sum(map(int, n2)) % 2 == 0:
+        n2 = '10' + n2[2:] + '0'
+    else:
+        n2 = '11' + n2[2:] + '1'
+    r = int(n2, 2)
+    if r >= 16:
+        RES.append(n)
+print(min(RES))
+'''
+
+
+
+# № 29956 Апробация 14.05.26(Уровень: Базовый)
+'''
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
+
+RES = []
+for n in range(1, 10000):
+    n3 = convert(n, 3)
+    if n % 3 == 0:
+        n3 = '1' + n3 + '02'
+    else:
+        x = (n % 3) * 5
+        n3 = n3 + convert(x, 3)
+    r = int(n3, 3)
+    if r >= 177:
+        RES.append(n)
+print(min(RES))
+'''
+
+
+# № 28926 ЕГКР 18.04.26(Уровень: Базовый)
+
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
+
+RES = []
+for n in range(1, 10000):
+    n3 = convert(n, 3)
+    if n % 3 == 0:
+        n3 = n3 + n3[-2:]
+    else:
+        x = sum(map(int, n3)) * 2
+        n3 = n3 + convert(x, 3)
+    r = int(n3, 3)
+    if r > 520 and r % 2 != 0:
+        RES.append(r)
+print(min(RES))
+
+
+# i   0    1    2    3
+M = ['a', 'b', 'c', 'd']
+# -i -4   -3   -2   -1
 
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [10, 13, 16, 15, 23, 19-21]
+# ФИПИ = [5, 10, 13, 16, 15, 23, 19-21]
 # КЕГЭ = []
-# todo на следующем уроке:
+# todo на следующем уроке: 14
+# Лера и Варвара
