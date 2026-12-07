@@ -1,44 +1,5 @@
 # region Домашка: ******************************************************************
 
-# № 7347 (Уровень: Базовый)
-# 📎 Поделиться ссылкой на задачу: https://stepik.org/lesson/1228672/step/10?unit=1242205
-'''
-def f(x, end):
-    if x > end:
-        return 0
-    if x == end:
-        return 1
-    summa = 0
-    summa += f(x + 1, end)
-    summa += f(x * 2, end)
-    summa += f(x * 2 + 1, end)
-    summa += f(x*10, end)
-    return summa
-
-print(f(1, 14))
-
-
-def f(x, end):
-    if x > end:
-        return 0
-    if x == end:
-        return 1
-    h = [f(x + 1, end), f(x * 2, end), f(x * 2 + 1, end), f(x*10, end)]
-    return sum(h)
-
-print(f(1, 14))
-
-
-def f(x, end):
-    if x > end:
-        return 0
-    if x == end:
-        return 1
-    return f(x + 1, end) + f(x * 2, end) + f(x * 2 + 1, end) + f(x*10, end)
-
-print(f(1, 14))
-'''
-
 
 
 # endregion Домашка: ******************************************************************
@@ -47,219 +8,196 @@ print(f(1, 14))
 # region Урок: ********************************************************************
 
 
-# № 4621 Основная волна 2022(Уровень: Базовый)
+# № 31163 Основная волна 19.06.26(Уровень: Средний)
+
+# Файл А
 '''
-def F(n):
-    if n < 3:
-        return 2
-    if n > 2 and n % 2 == 0:
-        return 2 * F(n - 2) - F(n - 1) + 2
-    if n > 2 and n % 2 != 0:
-        return 2 * F(n - 1) - F(n - 2) - 2
+# Подключение библиотеки для поиска расстояния между двумя точкам
+from math import dist
 
-print(F(17))
-'''
+# Создаем два отдельных списка для хранения координат и параметров двух кластеров из файла А
+clustersA = [[], []]
+paramsA = [[], []]
 
-
-# № 4704 Демоверсия 2023(Уровень: Базовый)
-'''
-import sys
-sys.setrecursionlimit(10**8)
-
-def F(n):
-    if n == 1:
-        return 1
-    if n > 1:
-        return n * F(n - 1)
-
-print(F(2023) // F(2020))
-'''
+# Считываем содержимое файла А и распределеяем координаты и параметры по разным кластерам
+for s in open('files/27A.txt'):
+    s = s.replace(',', '.')
+    M = [i for i in s.split()]
+    x, y = [float(i) for i in M[:-1]]
+    z = M[-1]
+    if y > x + 1:
+        clustersA[0].append([x, y])
+        paramsA[0].append(z)
+    elif y < x + 1:
+        clustersA[1].append([x, y])
+        paramsA[1].append(z)
 
 
-# № 17557 Основная волна 08.06.24(Уровень: Базовый)
-'''
-import sys
-sys.setrecursionlimit(10**8)
+# Универсальная функция поиска центра кластерв
+# Взяли точку P пробежали все другие точки кластера G
+# и ищем сумму расстояний от выбранной точки P до других точек G
+# Если нашли минимальну сумму, то эта точка P - центр кластера
+def center(cl):
+    R = []
+    for p in cl:
+        summa = 0
+        for g in cl:
+            summa += dist(p, g)
+        R.append([summa, p])
+    return min(R)[1]
 
-def F(n):
-    if n == 1:
-        return 1
-    if n > 1:
-        return 2 * n * F(n - 1)
+# Это мы нашли два центра для первого и второго кластеров файла А
+print(center(clustersA[0]))  # [2.6429, 5.14992]
+print(center(clustersA[1]))  # [5.83222, 4.3391]
 
-print( (F(2024) // 16 - F(2023)) // F(2022) )
-'''
-#     print( (F(2024) / 16 - F(2023)) / F(2022) )
-#             ~~~~~~~~^~~~
-# OverflowError: integer division result too large for a float
-
-
-# № 23275 Основная волна 11.06.25(Уровень: Базовый)
-'''
-import sys
-sys.setrecursionlimit(10**8)
-
-def F(n):
-    return 2 * (G(n - 3) + 8)
-
-def G(n):
-    if n < 10:
-        return 2 * n
-    if n >= 10:
-        return G(n - 2) + 1
-
-print(F(15548))
-'''
+# Это отдельная функция для поиска расстояний от центра кластера до всех его оранжевых гигантов
+def A(cl, p, cen):
+    R = []
+    for i in range(len(p)):
+        if 'K' in p[i] and 'III' in p[i]:
+            R.append(dist(cen, cl[i]))
+    return min(R)
 
 
-# № 18931 Новогодний вариант 2025(Уровень: Базовый)
-'''
-from functools import *
+A1 = A(clustersA[0], paramsA[0], center(clustersA[0]))  # 0.0765952
+# print(A(clustersA[1], paramsA[1], center(clustersA[1])))  # 0.131568
 
-@lru_cache(None)
-def F(n):
-    if n <= 3:
-        return n - 1
-    if n > 3 and n % 2 == 0:
-        return F(n - 2) + n / 2 - F(n - 4)
-    if n > 3 and n % 2 != 0:
-        return F(n - 1) * n + F(n - 2)
-
-for n in range(5000):
-    F(n)
-
-print(F(4952) + 2 * F(4958) + F(4964))
-'''
-
-
-# № 23275 Основная волна 11.06.25(Уровень: Базовый)
-'''
-from functools import *
-
-def F(n):
-    return 2 * (G(n - 3) + 8)
-
-@lru_cache(None)
-def G(n):
-    if n < 10:
-        return 2 * n
-    if n >= 10:
-        return G(n - 2) + 1
-
-for n in range(16000):
-    G(n)
-
-print(F(15548))
+A2 = dist([-1, -2], [2.6429, 5.14992]) + dist([-1, -2], [5.83222, 4.3391])
+print(int(A1 * 10000), int(A2 * 10000))
 '''
 
 
 '''
-from fractions import *
-from functools import *
+from math import dist
 
-@lru_cache(None)
-def F(n):
-    if n < 2:
-        return 1
-    if n > 1 and n % 2 == 0:
-        return Fraction(n, 3) * F(n - 1)
-    if n > 1 and n % 2 != 0:
-        return 6 * F(n - 1)
+clustersB = [[], [], []]
+paramsB = [[], [], []]
 
-for n in range(2050):
-    F(n)
 
-print(F(2027) // F(2025))
+for s in open('files/27B.txt'):
+    s = s.replace(',', '.')
+    M = [i for i in s.split()]
+    x, y = [float(i) for i in M[:-1]]
+    z = M[-1]
+    if y > x and y < -2 * x + 12:
+        clustersB[0].append([x, y])
+        paramsB[0].append(z)
+    elif y > 4.5:
+        clustersB[1].append([x, y])
+        paramsB[1].append(z)
+    else:
+        clustersB[2].append([x, y])
+        paramsB[2].append(z)
+
+
+def center(cl):
+    R = []
+    for p in cl:
+        summa = 0
+        for g in cl:
+            summa += dist(p, g)
+        R.append([summa, p])
+    return min(R)[1]
+
+print(center(clustersB[0]))  # [1.58001, 3.55172]
+print(center(clustersB[1]))  # [4.25407, 6.56502]
+print(center(clustersB[2]))  # [4.72334, 2.6616]
+
+def B(cl, p, cen):
+    R = []
+    for i in range(len(p)):
+        if 'K' in p[i] and 'III' in p[i]:
+            R.append(cl[i])
+    return len(R)
+
+print(B(clustersB[0], paramsB[0], center(clustersB[0])))  # 34
+print(B(clustersB[1], paramsB[1], center(clustersB[1])))  # 59
+print(B(clustersB[2], paramsB[2], center(clustersB[2])))  # 46
+
+B1, B2 = [1.58001, 3.55172]
+print(int(abs(B1) * 10000), int(abs(B2) * 10000))  # 15800 35517
+
 '''
 
 
-# № 25355 ЕГКР 13.12.25(Уровень: Базовый)
-# Алгоритм вычисления функций
-# F(n) и G(n), где n - целое число, задан следующими соотношениями:
-# F(n)=F(n−4)+3580, если n≥19;
-# F(n)=6×(G(n−7)−36), если n<19;
 
-# G(n)=n/20+28, если n≥248045;
-# G(n)=G(n+9)−4, если n<248045.
-# Чему равно значение функции F(673)?
+# № 31163 Основная волна 19.06.26(Уровень: Средний)
 '''
-from functools import *
+from math import dist
 
-@lru_cache(None)
-def F(n):
-    if n >= 19:
-        return F(n - 4) + 3580
-    if n < 19:
-        return 6 * (G(n - 7) - 36)
+clustersA = [[], []]
+paramsA = [[], []]
 
-@lru_cache(None)
-def G(n):
-    if n >= 248045:
-        return n / 20 + 28
-    if n < 248045:
-        return G(n + 9) - 4
+for s in open('files/27A.txt'):
+    s = s.replace(',', '.')
+    M = [i for i in s.split()]
+    x, y = [float(i) for i in M[:-1]]
+    z = M[-1]
+    if y > x + 1:
+        clustersA[0].append([x, y])
+        paramsA[0].append(z)
+    elif y < x + 1:
+        clustersA[1].append([x, y])
+        paramsA[1].append(z)
 
-for n in range(250_000-1, -1, -1):
-    G(n)
+clustersB = [[], [], []]
+paramsB = [[], [], []]
 
-for n in range(700):
-    F(n)
 
-print(F(673))
+for s in open('files/27B.txt'):
+    s = s.replace(',', '.')
+    M = [i for i in s.split()]
+    x, y = [float(i) for i in M[:-1]]
+    z = M[-1]
+    if y > x and y < -2 * x + 12:
+        clustersB[0].append([x, y])
+        paramsB[0].append(z)
+    elif y > 4.5:
+        clustersB[1].append([x, y])
+        paramsB[1].append(z)
+    else:
+        clustersB[2].append([x, y])
+        paramsB[2].append(z)
+
+
+def center(cl):
+    R = []
+    for p in cl:
+        summa = 0
+        for g in cl:
+            summa += dist(p, g)
+        R.append([summa, p])
+    return min(R)[1]
+
+
+def F(cl, p, cen):
+    R = []
+    for i in range(len(p)):
+        if 'K' in p[i] and 'III' in p[i]:
+            R.append(dist(cen, cl[i]))
+    return [min(R), len(R)]
+
+# Файл A
+A1 = F(clustersA[0], paramsA[0], center(clustersA[0]))[0]  # 0.0765952
+print(A1)
+# print(F(clustersA[1], paramsA[1], center(clustersA[1]))[0])  # 0.131568
+
+A2 = dist([-1, -2], [2.6429, 5.14992]) + dist([-1, -2], [5.83222, 4.3391])
+print(int(A1 * 10000), int(A2 * 10000))
+
+# Файл B
+print(center(clustersB[0]))  # [1.58001, 3.55172]
+print(center(clustersB[1]))  # [4.25407, 6.56502]
+print(center(clustersB[2]))  # [4.72334, 2.6616]
+
+
+print(F(clustersB[0], paramsB[0], center(clustersB[0]))[1])  # 34
+print(F(clustersB[1], paramsB[1], center(clustersB[1]))[1])  # 59
+print(F(clustersB[2], paramsB[2], center(clustersB[2]))[1])  # 46
+
+B1, B2 = [1.58001, 3.55172]
+print(int(abs(B1) * 10000), int(abs(B2) * 10000))  # 15800 35517
 '''
-
-
-#
-# № 27076 (Уровень: Средний)
-
-from functools import *
-
-@lru_cache(None)
-def F(n):
-    if n < 43:
-        return G(n + 4)
-    if n >= 43:
-        return 2 * F(n - 2) - F(n - 4) + 2
-
-
-@lru_cache(None)
-def G(n):
-    if n < 11240:
-        return G(n + 3) + 2
-    if n >= 11240:
-        return Q(n)
-
-@lru_cache(None)
-def Q(n):
-    if n < 21:
-        return n + 4
-    if n >= 21:
-        return Q(n - 4) + 2
-
-for n in range(11500):
-    Q(n)
-
-for n in range(11500-1, -1, -1):
-    G(n)
-
-for n in range(2100):
-    F(n)
-
-print(F(2026))
-
-
-# № 25397 (Уровень: Средний)
-
-# № 25398 (Уровень: Средний)
-
-# № 25399 (Уровень: Средний)
-
-# № 25400 (Уровень: Средний)
-
-#
-# № 28937 ЕГКР 18.04.26(Уровень: Базовый)
-
-
 
 
 # endregion Урок: *************************************************************
