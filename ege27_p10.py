@@ -7,140 +7,189 @@
 # #
 # region Урок: ********************************************************************
 
+
 '''
+M = [int(x) for x in open('files/17.txt')]
+
+# i  0  1  2  3  4
+M = [1, 2, 3, 4, 5]
+# Под парой подразумевается два идущих подряд элемента последовательности.
+
+for i in range(len(M)-1):
+    x, y = M[i], M[i+1]
+    print(x, y)
+
+
+# Под тройкой подразумевается три идущих подряд элемента последовательности.
+for i in range(len(M)-2):
+    x, y, z = M[i], M[i+1], M[i+2]
+    print(x, y)
+'''
+
+
+# № 31363 Пересдача 08.07.26(Уровень: Средний)
+# Определите количество троек элементов последовательности,
+# в которых ровно два элемента из трёх оканчиваются на 3 и являются
+# четырёхзначными числами, а сумма всех элементов тройки больше
+# максимального элемента последовательности, оканчивающегося на 3
+# и являющегося четырёхзначным числом. В ответе запишите количество
+# найденных троек, затем максимальную из сумм элементов таких троек.
+# B данной задаче под тройкой подразумевается три идущих подряд элемента
+# последовательности.
+'''
+M = [int(x) for x in open('files/17.txt')]
+A = [x for x in M if abs(x) % 10 == 3 and len(str(abs(x))) == 4]
+R = []
+for i in range(len(M)-2):
+    x, y, z = M[i], M[i+1], M[i+2]
+    if (x in A) + (y in A) + (z in A) == 2:
+        if (x + y + z) > max(A):
+            R.append(x + y + z)
+print(len(R), max(R))
+'''
+
+# № 31514 Демоверсия 2027(Уровень: Базовый)
+'''
+M = [int(x) for x in open('files/17.txt')]
+R = []
+for i in range(len(M)-1):
+    x, y = M[i], M[i+1]
+    if (x % 33 == min(M)) + (y % 33 == min(M)) >= 1:
+        R.append(x + y)
+print(len(R), max(R))
+
+
+M = [int(x) for x in open('files/17.txt')]
 cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    if :
+maxi = 0
+for i in range(len(M)-1):
+    x, y = M[i], M[i+1]
+    if (x % 33 == min(M)) + (y % 33 == min(M)) >= 1:
+        cnt += 1
+        maxi = max(maxi, x + y)
+print(cnt, maxi)
+'''
+
+
+
+# № 28938 ЕГКР 18.04.26(Уровень: Базовый)
+'''
+M = [int(x) for x in open('files/17.txt')]
+A = [x for x in M if len(str(abs(x))) == 3]
+B = [x for x in M if abs(x) % 100 == 28]
+R = []
+for i in range(len(M)-2):
+    x, y, z = M[i], M[i+1], M[i+2]
+    if (x in A) + (y in A) + (z in A) >= 1:
+        avg = (x + y + z) / 3
+        if avg > 0 and avg < max(B):
+                R.append(x + y + z)
+print(len(R), max(R))
+'''
+
+# № 21712 ЕГКР 19.04.25(Уровень: Базовый)
+'''
+M = [int(x) for x in open('files/17.txt')]
+A = [x for x in M if len(str(abs(x))) == 4 and abs(x) % 10 == 6]
+B = [x for x in A if x > 0]
+R = []
+for i in range(len(M)-2):
+    x, y, z = M[i], M[i+1], M[i+2]
+    if (x in A) + (y in A) + (z in A) == 1:
+        if (x + y + z) <= min(B):
+            R.append(x + y + z)
+print(len(R), max(R))
+'''
+
+# № 21416 Досрочная волна 2025(Уровень: Базовый)
+# Определите количество троек элементов последовательности,
+# в которых произведение максимального и минимального элементов
+# тройки больше суммы всех отрицательных элементов
+# последовательности. В ответе запишите количество найденных
+# троек, затем абсолютное значение максимальной из сумм
+# элементов таких троек. В данной задаче под тройкой
+# подразумевается три идущих подряд элемента
+# последовательности
+'''
+M = [int(x) for x in open('files/17.txt')]
+A = [x for x in M if x < 0]
+R = []
+for i in range(len(M)-2):
+    x, y, z = M[i], M[i+1], M[i+2]
+    if max(x, y, z) * min(x, y, z) > sum(A):
+        R.append(x + y + z)
+print(len(R), abs(max(R)))
+'''
+
+
+
+
+# № 18257 (Уровень: Средний)
+# (Л. Шастин) В файле содержится последовательность натуральных чисел,
+# которые нумеруются, начиная с единицы. Определите количество пар элементов
+# последовательности, сумма номеров которых оканчивается на ту же цифру,
+# что и максимальный элемент последовательности. В ответе запишите количество
+# найденных пар, затем минимальное значение среди модулей разностей суммы
+# элементов и суммы номеров таких пар. В данной задаче под парой
+# подразумевается два идущих подряд элемента последовательности.
+'''
+
+M = [34, -234, 5435, 234, -234325]
+
+R = []
+for x in M:
+    R.append(abs(x))
+print(max(R))
+
+
+R = []
+for x in M:
+    R.append(x)
+print(abs(max(R)))
+
+
+print(max(map(abs, M)))
+'''
+
+
+# № 18257 (Уровень: Средний)
+# (Л. Шастин) В файле содержится последовательность натуральных чисел,
+# которые нумеруются, начиная с единицы. Определите количество пар элементов
+# последовательности, сумма номеров которых оканчивается на ту же цифру,
+# что и максимальный элемент последовательности. В ответе запишите количество
+# найденных пар, затем минимальное значение среди модулей разностей суммы
+# элементов и суммы номеров таких пар. В данной задаче под парой
+# подразумевается два идущих подряд элемента последовательности.
+'''
+M = [int(x) for x in open('files/17.txt')]
+n = 0
+N = []
+for x in M:
+    n += 1
+    N.append(n)
+
+print(M)
+print(N)
+
+cnt = 0
+for i in range(len(M)-1):
+    x, y = M[i], M[i+1]
+    if (N[i] + N[i+1]) % 10 == max(M) % 10:
         cnt += 1
 print(cnt)
-
-
-n = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    n += 1
-    if :
-        print(n)
 '''
 
 
 
-# № 31506 Демоверсия 2027(Уровень: Базовый)
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    if len(M) == len(set(M)):
-        if 2 * (min(M) + max(M)) > sum(M) - min(M) - max(M):
-            cnt += 1
-print(cnt)
 
-cnt = 0
-for s in open('files/9.csv'):
-    M = sorted([int(x) for x in s.split(',')])
-    copied1 = [x for x in M if M.count(x) == 1]
-    if len(copied1) == len(M):
-        if 2 * (M[0] + M[-1]) > M[1] + M[2] + M[3]:
-            cnt += 1
-print(cnt)
-'''
-
-
-# https://education.yandex.ru/ege/inf/task/679cf8d3-a852-4dc0-a42f-e8b4825ea271
-
-'''
-n = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    n += 1
-    copied1 = [x for x in M if M.count(x) == 1]
-    copied2 = [x for x in M if M.count(x) == 2]
-    copied3 = [x for x in M if M.count(x) == 3]
-    if len(copied1) == 3 and len(copied3) == 3 and len(copied2) == 2:
-        if copied3[0] > copied2[0]:
-            print(n)
-'''
-# print(3319)
-
-
-# https://education.yandex.ru/ege/inf/task/342217d2-3e89-4933-a422-940d9668bfa3
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    copied1 = [x for x in M if M.count(x) == 1]
-    copied3 = [x for x in M if M.count(x) == 3]
-    if len(copied3) == 3 and len(copied1) == 3:
-        if sum(copied3) ** 2 > sum(copied1) ** 2:
-            cnt += 1
-print(cnt)
-'''
-
-
-# https://education.yandex.ru/ege/inf/task/cecbe39b-e6f6-479b-b23b-b0261ac504fe
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    copied1 = [x for x in M if M.count(x) == 1]
-    copied2 = [x for x in M if M.count(x) == 2]
-    if len(copied2) == 4 and len(copied1) == 3:
-        if sum(copied2) / len(copied2) < sum(M) / len(M):
-            cnt += 1
-print(cnt)
-'''
-
-
-# https://education.yandex.ru/ege/inf/task/1db660ae-e018-4537-be70-be01199dfa29
-'''
-cnt = 0
-from itertools import permutations
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    if (max(M) + min(M)) % 3 == 0:
-        if any(p[0] - p[1] == p[2] - p[3] for p in permutations(M, r=4)):
-            cnt += 1
-print(cnt)
-'''
-
-
-# https://education.yandex.ru/ege/inf/task/0cee3383-2699-4e0d-a2f1-5f50a85ad086
-# наибольшее из четырёх чисел меньше суммы трёх других;
-# четыре числа можно разбить на две пары чисел с равными суммами.
-'''
-cnt = 0
-from itertools import permutations
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    if max(M) <  sum(M) - max(M):
-        if any(p[0] + p[1] == p[2] + p[3] for p in permutations(M, r=4)):
-            cnt += 1
-print(cnt)
-'''
-
-# https://education.yandex.ru/ege/inf/task/dcf64491-b2a9-43d3-8307-3d9aad5e7fe4
-# в строке все числа различны;
-# количество чётных чисел превышает количество нечётных чисел.
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    if len(M) == len(set(M)):
-        chet = [x for x in M if x % 2 == 0]
-        nechet = [x for x in M if x % 2 != 0]
-        if len(chet) > len(nechet):
-            cnt += 1
-print(cnt)
-'''
 
 
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [8, 9, 10, 15, 16, 23, 19-21]
+# ФИПИ = [8, 9, 10, 15, 16, 17, 23, 19-21]
 # КЕГЭ = []
-# todo на следующем уроке: 17, 25, 13
+# todo на следующем уроке: 25, 13
 
 # 2, 5, 18

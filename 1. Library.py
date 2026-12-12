@@ -95,6 +95,22 @@ print(cnt)
 '''
 
 
+# https://education.yandex.ru/ege/inf/task/0f1bb8de-fe34-40c1-a82e-8d012e8519dc
+'''
+cnt = 0
+for s in open('files/9.csv'):
+    M = sorted([int(x) for x in s.split(',')])
+    print(M)
+    A = [x for x in M if abs(x) % 10 == 3]
+    P = [x for x in M if x > 0]
+    O = [x for x in M if x < 0]
+    if len(A) == 3:
+        if sum(P) ** 2 < sum(O) ** 2:
+            cnt += 1
+print(cnt)
+'''
+
+
 # https://education.yandex.ru/ege/task/342217d2-3e89-4933-a422-940d9668bfa3
 '''
 cnt = 0

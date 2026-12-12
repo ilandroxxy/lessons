@@ -1,23 +1,6 @@
 # region Домашка: ******************************************************************
 
 
-# Определите количество строк таблицы, содержащих числа, для которых выполнено хотя бы одно из условий:
-# –   в строке есть хотя бы одно повторяющееся число;
-# –   будучи упорядоченными, все числа строки образуют арифметическую прогрессию.
-'''
-c = 0
-for i in open('files/9.csv'):
-    s = sorted([int(x) for x in i.split(';')])
-    k = 0
-    if len([x for x in s if s.count(x) > 1]) != 0:
-        k += 1
-    if len(set([s[i+1]-s[i] for i in range(6-1)])) == 1:
-        k += 1
-    if k >= 1:
-        c += 1
-print(c)
-'''
-
 
 # endregion Домашка: ******************************************************************
 # #
@@ -25,120 +8,221 @@ print(c)
 # region Урок: ********************************************************************
 
 
-# № 31363 Пересдача 08.07.26(Уровень: Средний)
+# № 66 Джобс 31.08.2020(Уровень: Базовый)
+# Текстовый файл состоит не более чем из 106 латинских символов К, О, Т.
+# Определите максимальное количество подряд идущих комбинаций КОТ.
+
+# Вариант 1 - ctrl + F
 '''
-M = [int(x) for x in open('files/17.txt')]
+s = open('files/24.txt').readline()
+print(s)
 
-
-print(5163 % 10)  # 3
-print(-5163 % 10)  # 7
-print(abs(-5163) % 10)  # 3
-
-M = [1, 2, 3, 4, 5, 6]
-# s[i+1]-s[i] for i in range(len(M)-1):
-
-# под парой подразумевается два идущих подряд элемента последовательности.
-M = [1, 2, 3, 4, 5]   
-# 12 23 34 45
-
-for i in range(len(M)-1):
-    x, y = M[i], M[i+1]
-
-
-# под тройкой подразумевается три идущих подряд элемента последовательности.
-# 123 234 345
-
-for i in range(len(M)-2):
-    x, y, z = M[i], M[i+1], M[i+2]
+print(len('KOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOTKOT') / 3)
 '''
+from turtledemo.round_dance import stop
 
-
-
-# № 31363 Пересдача 08.07.26(Уровень: Средний)
-# Определите количество троек элементов последовательности, в которых ровно
-# два элемента из трёх оканчиваются на 3 и являются четырёхзначными числами,
-# а сумма всех элементов тройки больше максимального элемента последовательности,
-# оканчивающегося на 3 и являющегося четырёхзначным числом. В ответе запишите
-# количество найденных троек, затем максимальную из сумм элементов таких троек.
-# B данной задаче под тройкой подразумевается три идущих подряд элемента последовательности.
+# № 2419 (Уровень: Базовый)
+# В текстовом файле находится цепочка из символов латинского алфавита A, B, C
+# длиной не более 106 символов.
+# Найдите длину самой длинной подцепочки, состоящей из символов C
 '''
-M = [int(x) for x in open('files/17.txt')]
-A = [x for x in M if abs(x) % 10 == 3 and len(str(abs(x))) == 4]
-R = []
-for i in range(len(M)-3):
-    x, y, z = M[i:i+3]
-    if (x in A) + (y in A) + (z in A) == 2:
-        if (x + y + z) > max(A):
-            R.append(x + y + z)
-print(len(R), max(R))
-'''
+# Вариант 1
 
+s = open('files/24.txt').readline()
+print(s)
+print(len('CCCCCCCCCCC'))  # 11
 
+# Вариант 2
 
-# № 31225 Резерв 22.06.26(Уровень: Средний)
-# Определите количество троек элементов последовательности, в которых ровно
-# два элемента из трёх оканчиваются 9 и являются четырёхзначными числами, а
-# сумма всех элементов тройки меньше максимального элемента последовательности,
-# оканчивающегося на 9 и являющегося четырёхзначным числом. В ответе запишите
-# количество найденных троек, затем максимальную из сумм элементов таких троек.
-'''
-M = [int(x) for x in open('files/17.txt')]
-A = [x for x in M if abs(x) % 10 == 9 and len(str(abs(x))) == 4]
-R = []
-for i in range(len(M)-3):
-    x, y, z = M[i:i+3]
-    if (x in A) + (y in A) + (z in A) == 2:
-        if (x + y + z) < max(A):
-            R.append(x + y + z)
-print(len(R), max(R))
+s = open('files/24.txt').readline()
+s = s.replace('A', 'B').replace('B', ' ')
+print(max([len(x) for x in s.split()]))
+
+# Вариант 3
+
+s = open('files/24.txt').readline()
+cnt = 1
+maxi = 0
+for i in range(len(s)-1):
+    if s[i:i+2] == 'CC':
+        cnt += 1
+    else:
+        maxi = max(maxi, cnt)
+        cnt = 1
+print(maxi)
+
+# Вариант 4
+
+from re import *
+s = open('files/24.txt').readline()
+pat = '[C]+'
+M = [x.group(0) for x in finditer(pat, s)]
+print(M)
+print(max([len(x) for x in M]))
 '''
 
-
-
-# № 25356 ЕГКР 13.12.25(Уровень: Базовый)
-# Определите количество троек элементов последовательности, в которых ни один
-# из трёх элементов не является четырёхзначным числом, а сумма элементов тройки
-# больше максимального элемента последовательности, оканчивающегося на 30.
-# В ответе запишите количество найденных троек чисел, затем максимальную из
-# сумм элементов таких троек.
+# № 1866 Основная волна 2021(Уровень: Базовый)
+# Найдите максимальную длину подстроки, в которой символы a и d не стоят рядом.
 '''
-M = [int(x) for x in open('files/17.txt')]
-A = [x for x in M if len(str(abs(x))) == 4]
-B = [x for x in M if abs(x) % 100 == 30]
-R = []
-for i in range(len(M)-3):
-    x, y, z = M[i:i+3]
-    if (x in A) + (y in A) + (z in A) == 0:
-        if (x + y + z) > max(B):
-            R.append(x + y + z)
-print(len(R), max(R))
+s = open('files/24.txt').readline()
+while 'ad' in s or 'da' in s:
+    s = s.replace('ad', 'a d').replace('da', 'd a')
+print(max([len(x) for x in s
+          .split()]))
+
+s = open('files/24.txt').readline()
+cnt = 1
+maxi = 0
+for i in range(len(s)-1):
+    if s[i:i+2] == 'ad' or s[i:i+2] == 'da':
+        maxi = max(maxi, cnt)
+        cnt = 1
+    else:
+        cnt += 1
+
+print(maxi)
 '''
 
 
-# № 12249 ЕГКР 16.12.23(Уровень: Базовый)
-# Определите количество троек элементов последовательности, в которых
-# хотя бы один из трёх элементов оканчивается на 3, а сумма элементов тройки не
-# больше максимального элемента последовательности, являющегося пятизначным числом,
-# которое оканчивается на 3. В ответе запишите количество найденных троек чисел,
-# затем максимальную из сумм элементов таких троек. В данной задаче под тройкой
-# подразумевается три идущих подряд элемента последовательности.
-
-M = [int(x) for x in open('files/17.txt')]
-A = [x for x in M if abs(x) % 10 == 3]
-B = [x for x in A if len(str(abs(x))) == 5]
-R = []
-for i in range(len(M)-3):
-    x, y, z = M[i:i+3]
-    if (x in A) + (y in A) + (z in A) >= 1:
-        if (x + y + z) <= max(B):
-            R.append(x + y + z)
-print(len(R), max(R))
+# № 2393 (Уровень: Базовый)
+# Определите максимальное количество идущих подряд цифр, расположенных в неубывающем порядке.
+'''
+s = open('files/24.txt').readline()
+cnt = 1
+maxi = 0
+for i in range(len(s)-1):
+    if s[i] <= s[i+1]:
+        cnt += 1
+    else:
+        maxi = max(maxi, cnt)
+        cnt = 1
+print(maxi)
+'''
 
 
+# № 2420 (Уровень: Базовый)
+# В текстовом файле находится цепочка из символов латинского алфавита A, B, C, D, E, F.
+# Найдите длину самой длинной подцепочки, состоящей из символов A, B, E, F (в произвольном порядке).
+'''
+s = open('files/24.txt').readline()
+s = s.replace('D', 'C').replace('C', ' ')
+print(max([len(x) for x in s.split()]))
+'''
+
+# № 2426 (Уровень: Базовый)
+# Текстовый файл состоит не более чем из 106 символов 1, 2, 3, A, B, C.
+# Определите максимальное количество идущих подряд цифр.
+'''
+s = open('files/24.txt').readline()
+for x in 'ABC':
+    s = s.replace(x, ' ')
+print(max([len(x) for x in s.split()]))
+
+
+from re import *
+s = open('files/24.txt').readline()
+pat = '[123]+'
+M = [x.group(0) for x in finditer(pat, s)]
+print(max([len(x) for x in M]))
+'''
+
+
+
+# № 2250 (Уровень: Базовый)
+# Текстовый файл содержит только заглавные буквы латинского алфавита(ABC…Z).
+# Определите максимальное количество идущих подряд символов, среди которых не более одной буквы A.
+'''
+s = open('files/24.txt').readline()
+s = s.split('A')
+maxi = 0
+for i in range(len(s)-1):
+    r = 'A'.join(s[i:i+2])
+    maxi = max(maxi, len(r))
+print(maxi)
+
+from re import *
+s = open('files/24.txt').readline()
+pat = '[B-Z]+[A][B-Z]+'
+M = [x.group(0) for x in finditer(pat, s)]
+print(max([len(x) for x in M]))
+'''
+
+
+# № 2251 (Уровень: Базовый)
+# Текстовый файл содержит только заглавные буквы латинского алфавита(ABC…Z).
+# Определите максимальное количество идущих подряд символов, среди которых не более двух букв D.
+'''
+s = open('files/24.txt').readline()
+s = s.split('D')
+maxi = 0
+for i in range(len(s)-2):
+    print(s[i], s[i+1], s[i+2])
+    r = 'D'.join(s[i:i+3])
+    maxi = max(maxi, len(r))
+print(maxi)
+'''
+
+
+
+# № 9753 Основная волна 19.06.23(Уровень: Сложный)
+# Текстовый файл состоит из символов T, U, V, W, X, Y и Z.
+# Определите в прилагаемом файле максимальное количество идущих подряд символов,
+# среди которых символ Y встречается не более 150 раз.
+
+# максимальное количество идущих подряд символов,
+# среди которых символ Y встречается не более 3 раз.'
+'''
+s = open('files/24.txt').readline()
+s = s.split('Y')
+maxi = 0
+for i in range(len(s)-150):
+    r = 'Y'.join(s[i:i+151])
+    maxi = max(maxi, len(r))
+print(maxi)
+'''
+
+'''
+s = 'xxxxYxxYxxxxxxYxxxxYxxxxxxxxxxxYxxxYxxxxxxxYxxxxx'
+# xxxxYxxYxxxxxxYxxxx
+# xxYxxxxxxYxxxxYxxxxxxxxxxx
+# xxxxxxYxxxxYxxxxxxxxxxxYxxx
+# xxxxYxxxxxxxxxxxYxxxYxxxxxxx
+# xxxxxxxxxxxYxxxYxxxxxxxYxxxxx
+s = s.split('Y')
+maxi = 0
+for i in range(len(s)-3):
+    r = 'Y'.join(s[i:i+4])
+    print(len(r), r)
+    maxi = max(maxi, len(r))
+print(maxi)
+'''
+
+
+
+# № 19887 (Уровень: Базовый)
+# (М. Попков) Во входном файле в строчку записаны арабские цифры от 0 до 9 включительно.
+# Требуется найти самую длинную последовательность, в которой чётные и нечётные цифры чередуются.
+
+
+from re import *
+s = open('files/24.txt').readline()
+pat = '([02468][13579])+|([13579][02468])+'
+M = [x.group(0) for x in finditer(pat, s)]
+print(M)
+print(max([len(x) for x in M]))
+
+s = open('files/24.txt').readline()
+for x in '02468':
+    s = s.replace(x, '*')
+for x in '13579':
+    s = s.replace(x, '+')
+while '++' in s or '**' in s:
+    s = s.replace('++', '+ +').replace('**', '* *')
+print(max([len(x) for x in s.split()]))
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [1, 2, 8, 9, 10, 15, 16, 19-21, 23, 25]
+# ФИПИ = [1, 2, 8, 9, 10, 15, 16, 17, 19-21, 23, 24.1, 25]
 # КЕГЭ = []
 # todo на следующем уроке: 24
