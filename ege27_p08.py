@@ -1,5 +1,6 @@
 # region Домашка: ******************************************************************
 
+
 # endregion Домашка: ******************************************************************
 # #
 # #
@@ -7,100 +8,132 @@
 
 
 '''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    if ....:
-        cnt += 1
-print(cnt)
+n = 100_000
 
-n = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    n += 1
-    if ....:
-        print(n)
+print(bin(n)[2:])  # 11000011010100000
+print(f'{n:b}')  # 11000011010100000
+print(int('11000011010100000', 2))  # 100000
+
+print(oct(n)[2:])  # 303240
+print(f'{n:o}')  # 303240
+print(int('303240', 8))  # 100000
+
+print(hex(n)[2:])  # 186a0
+print(f'{n:x}')  # 186a0
+print(int('186a0', 16))  # 100000
+
+# Функция int() переводит из b-й системы в 10-ю
+print(int('12010', 3))  # 138
+# ValueError: int() base must be >= 2 and <= 36, or 0
+
+
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+print(alp[:2])  # ['0', '1']
+print(alp[:8])  # ['0', '1', '2', '3', '4', '5', '6', '7']
+print(alp[:16])  # ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
+
+
+# Универсальная функция перевода в b-ю систему счисления
+
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
+
+print(convert(100_000, 2))  # 11000011010100000
+print(convert(100_000, 8))  # 303240
+print(convert(100_000, 16))  # 186A0
+print(convert(100_000, 3))  # 12002011201
 '''
 
 
-# № 31506 Демоверсия 2027(Уровень: Базовый)
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(',')]
-    if len(M) == len(set(M)):
-        if 2 * (min(M) + max(M)) > sum(M) - min(M) - max(M):
-            cnt += 1
-print(cnt)
+# № 29956 Апробация 14.05.26(Уровень: Базовый)
+# 1. Строится троичная запись числа N.
+# 2. Далее эта запись обрабатывается по следующему правилу:
+# a) если число N делится на 3, то слева к нему приписывается «1», а справа «02»;
+# б) если число N на 3 не делится, то остаток от деления на 3 умножается на 5,
+# переводится в троичную запись и дописывается в конец числа.
+# Полученная таким образом запись является троичной записью искомого числа R.
+# 3. Результат переводится в десятичную систему и выводится на экран.
 
-cnt = 0
-for s in open('files/9.csv'):
-    M = sorted([int(x) for x in s.split(',')])
-    copied1 = [x for x in M if M.count(x) == 1]
-    if len(copied1) == len(M):
-        if 2 * (M[0] + M[-1]) > M[1] + M[2] + M[3]:
-            cnt += 1
-print(cnt)
+# Укажите минимальное число N, после обработки которого с помощью этого
+# алгоритма получается число R, не меньшее 177.
 '''
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
 
-
-# https://education.yandex.ru/ege/inf/task/589b20f9-9916-4971-bd8a-5123b74eac00
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = [int(x) for x in s.split(';')]
-    copied1 = [x for x in M if M.count(x) == 1]
-    copied2 = [x for x in M if M.count(x) == 2]
-    if len(copied1) == 3 and len(copied2) == 4:
-        if sum(copied1) / len(copied1) <= sum(M) / len(M):
-            cnt += 1
-print(cnt)
-'''
-
-
-# https://education.yandex.ru/ege/inf/task/0f1bb8de-fe34-40c1-a82e-8d012e8519dc
-'''
-cnt = 0
-for s in open('files/9.csv'):
-    M = sorted([int(x) for x in s.split(';')])
-    if (max(M) + min(M)) ** 2 > (M[1] **2 + M[2] ** 2  + M[3] ** 2):
-        cnt += 1
-print(cnt)
+R = []
+for n in range(1, 10000):
+    n3 = convert(n, 3)
+    if n % 3 == 0:
+        n3 = '1' + n3 + '02'
+    else:
+        x = (n % 3) * 5
+        n3 = n3 + convert(x, 3)
+    r = int(n3, 3)
+    if r >= 177:
+        R.append(n)
+print(min(R))
 '''
 
 
-# https://education.yandex.ru/ege/inf/task/0f1bb8de-fe34-40c1-a82e-8d012e8519dc
 '''
-cnt = 0
-for s in open('files/9.csv'):
-    M = sorted([int(x) for x in s.split(',')])
-    print(M)
-    A = [x for x in M if abs(x) % 10 == 3]
-    P = [x for x in M if x > 0]
-    O = [x for x in M if x < 0]
-    if len(A) == 3:
-        if sum(P) ** 2 < sum(O) ** 2:
-            cnt += 1
-print(cnt)
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+def convert(n, b):
+    r = ''
+    while n > 0:
+        r += alp[n % b]
+        n //= b
+    return r[::-1]
+
+
+n = 2 * 2187 ** 567 + 729 ** 566 - 2 * 243 ** 565 + 81 ** 564 - 2 * 27 ** 563 - 6561
+n27 = convert(n, 27)
+print(len([x for x in n27 if x > '9' and int(x, 27) % 2 == 0]))
+print(len([x for x in n27 if x > '9' and x in alp[0::2]]))
 '''
 
 
-# https://education.yandex.ru/ege/inf/task/0cee3383-2699-4e0d-a2f1-5f50a85ad086
+# № 33398 ЕГКР 12.12.26(Уровень: Базовый)
+'''
+R = []
+for n in range(1, 10000):
+    n2 = bin(n)[2:]
+    # if n2.count('1') % 2 == 0:
+    if sum(map(int, n2)) % 2 == 0:
+        n2 = '11' + n2[2:] + '0'
+    else:
+        n2 = '10' + n2[2:] + '1'
+    r = int(n2, 2)
+    if r > 231:
+        R.append(n)
+print(min(R))
+'''
 
 
-cnt = 0
-from itertools import permutations
-for s in open('files/9.csv'):
-    M = sorted([int(x) for x in s.split(';')])
-    if max(M) < sum(M) - max(M):
-        if any(p[0] + p[1] == p[2] + p[3] for p in permutations(M, r=4)):
-            cnt += 1
-print(cnt)
+# № 33407 ЕГКР 12.12.26(Уровень: Базовый)
+
+alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
+for x in alp[:23]:
+    A = int(f'14353{x}17', 23)
+    B = int(f'137{x}21', 23)
+    if (A + B) % 22 == 0:
+        print((A + B) // 22 )
+
+
 
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [8, 9, 15, 16, 17, 19-21, 23, 25]
+# ФИПИ = [5, 8, 9, 14, 15, 16, 17, 19-21, 23, 25]
 # КЕГЭ = []
 # todo на следующем уроке:
