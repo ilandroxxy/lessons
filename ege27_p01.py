@@ -8,116 +8,145 @@
 # region Урок: ********************************************************************
 
 
-# 33415
+# № 33406 ЕГКР 12.12.26(Уровень: Базовый)
+# Сеть задана IP-адресом одного из входящих в неё узлов 137.142.233.95
+# и сетевой маской 255.255.255.128.
+# Найдите в данной сети наибольший IP-адрес, который может быть назначен
+# компьютеру. В ответе укажите найденный IP-адрес без разделителей.
+
+# Адрес сети и широковещательный адрес не могут быть использованы
+# для адресации сетевых устройств.
 '''
-s = open('files/24.txt').readline()
-s = s.split('BC')
-mini = 10**8
-for i in range(len(s)-2998):
-    r = 'BC' + 'BC'.join(s[i:i+2999]) + 'BC'
-    mini = min(mini, len(r))
-print(mini)
-'''
+from ipaddress import *
+net = ip_network('137.142.233.95/255.255.255.128', 0)
+for ip in net:
+    print(ip)
+    # 137.142.233.0 - Адрес сети / IP-адрес сети
+    # 137.142.233.1 - Наименьший IP-адрес
+    # 137.142.233.2
+    # 137.142.233.3
+    # ...
+    # 137.142.233.124
+    # 137.142.233.125
+    # 137.142.233.126 - Наибольший IP-адрес
+    # 137.142.233.127 - Широковещательный адрес
 
-
-# № 31132 Основная волна 18.06.26(Уровень: Средний)
-'''
-from math import dist
-clustersA = [[], []]
-paramsA = [[], []]
-
-for s in open('files/27A.txt'):
-    s = s.replace(',', '.')
-    M = [x for x in s.split()]
-    x, y = [float(i) for i in M[:2]]
-    z = M[-1]
-    if y > 15:
-        clustersA[0].append([x, y])
-        paramsA[0].append(z)
-    else:
-        clustersA[1].append([x, y])
-        paramsA[1].append(z)
-
-def center(cl):
-    R = []
-    for p in cl:
-        summa = 0
-        for g in cl:
-            summa += dist(p, g)
-        R.append([summa, p])
-    return min(R)[1]
-
-def A(cl, p, cent):
-    cnt = 0
-    for i in range(len(cl)):
-        if 'M' in p[i] and 'III' in p[i]:
-            if dist(cent, cl[i]) <= 1.0:
-                cnt += 1
-    return cnt
-
-if len(clustersA[0]) < len(clustersA[1]):
-    A1 = A(clustersA[0], paramsA[0], center(clustersA[0]))
-else:
-    A1 = A(clustersA[1], paramsA[1], center(clustersA[1]))
-
-A2 = dist(center(clustersA[0]), center(clustersA[1]))
-print(int(A1), int(A2 * 10000))
+# 137.142.233.126 - Наибольший IP-адрес
+# 137142233126 - В ответе укажите найденный IP-адрес без разделителей.
+# 137 + 142 + 233 + 126 - В ответе укажите сумму числовых значений октетов найденного IP-адреса.
+# 137 + 142 - В ответе укажите сумму первых двух байт.
 '''
 
-from math import dist
-clustersB = [[], [], []]
-paramsB = [[], [], []]
-
-for s in open('files/27B.txt'):
-    s = s.replace(',', '.')
-    M = [x for x in s.split()]
-    x, y = [float(i) for i in M[:2]]
-    z = M[-1]
-    if y > 22:
-        clustersB[0].append([x, y])
-        paramsB[0].append(z)
-    elif y < 22 and x < 20:
-        clustersB[1].append([x, y])
-        paramsB[1].append(z)
-    else:
-        clustersB[2].append([x, y])
-        paramsB[2].append(z)
 
 
-def center(cl):
-    R = []
-    for p in cl:
-        summa = 0
-        for g in cl:
-            summa += dist(p, g)
-        R.append([summa, p])
-    return min(R)[1]
+# № 16379 ЕГКР 27.04.24(Уровень: Базовый)
+# Сеть задана IP-адресом 112.208.0.0 и сетевой маской 255.255.128.0.
+# Сколько в этой сети ІР-адресов, для которых количество единиц
+# в двоичной записи IP-адреса кратно 11?
+'''
+from ipaddress import *
+net = ip_network('112.208.0.0/255.255.128.0', 0)
+cnt = 0
+for ip in net:
+    b = f'{ip:b}'
+    if b.count('1') % 11 == 0:
+        cnt += 1
+print(cnt, net.num_addresses)
+'''
 
-def B1(cl, p, cent):
-    R = []
-    for i in range(len(cl)):
-        if 'O' in p[i] and 'III' in p[i]:
-            R.append(dist(cent, cl[i]))
-    return min(R)
-
-B1 = B1(clustersB[2], paramsB[2], center(clustersB[2]))
-
-
-def B2(cl, p):
-    cnt = 0
-    for i in range(len(cl)):
-        if 'G' in p[i] and 'V' in p[i] and 'I' not in p[i]:
+# Сколько в этой сети IP-адресов, в двоичной записи которых количество
+# нулей кратно трём, а также содержатся три подряд идущие единицы
+# и три подряд идущих нуля одновременно?
+'''
+from ipaddress import *
+net = ip_network('203.111.195.0/255.255.240.0', 0)
+cnt = 0
+for ip in net:
+    z = f'{ip:b}'
+    x = z.count('0')
+    if x % 3 == 0:
+        if z.count('000') >= 1 and z.count('111') >= 1:
             cnt += 1
-    return cnt
+print(cnt)
+'''
 
-print(int(B1 * 10000), max([B2(clustersB[i], paramsB[i]) for i in range(0, 2+1)]))
+
+# № 11786 (Уровень: Базовый)
+# Сеть задана IP-адресом 171.128.0.0 и маской сети 255.128.0.0.
+# Сколько в этой сети IP-адресов, для которых в двоичной записи IP-адреса
+# суммарное количество единиц в левых двух байтах меньше суммарного
+# количества единиц в правых двух байтах?
+'''
+from ipaddress import *
+net = ip_network('171.128.0.0/255.128.0.0', 0)
+cnt = 0
+for ip in net:
+    b = f'{ip:b}'
+    if b[:16].count('1') < b[16:].count('1'):
+        cnt += 1
+print(cnt)
+'''
+
+
+# № 11770 (Уровень: Базовый)
+# Для узла с IP-адресом 251.211.38.240 адрес сети равен 251.211.38.0.
+# Для скольких различных значений маски это возможно?
+'''
+from ipaddress import *
+for mask in range(32+1):
+    net = ip_network(f'251.211.38.240/{mask}', 0)
+    if '251.211.38.0' in str(net):
+        print(net, net.netmask)
+'''
+
+# № 11769 (Уровень: Базовый)
+# Для узла с IP-адресом 157.17.164.129 адрес сети равен 157.17.128.0.
+# Чему равно наименьшее возможное значение третьего слева байта маски?
+'''
+from ipaddress import *
+for mask in range(32+1):
+    net = ip_network(f'157.17.164.129/{mask}', 0)
+    if '157.17.128.0' in str(net):
+        print(net, net.netmask)
+'''
+
+
+# № 10783 (Уровень: Средний)
+# Два узла, находящиеся в одной сети, имеют IP-адреса 121.171.5.70 и 121.171.5.107.
+# Укажите наименьшее возможное количество адресов в этой сети.
+'''
+from ipaddress import *
+for mask in range(32+1):
+    net1 = ip_network(f'121.171.5.70/{mask}', 0)
+    net2 = ip_network(f'121.171.5.107/{mask}', 0)
+    if net1 == net2:
+        print(net1.num_addresses)
+'''
+
+
+# № 11784 (Уровень: Базовый)
+# Сеть, в которой содержится узел с IP-адресом
+# 248.112.A.35, задана маской сети 255.255.255.240, где A - некоторое
+# допустимое для записи IP-адреса число. Определите максимальное значение
+# A, для которого для всех IP-адресов этой сети в двоичной записи
+# IP-адреса суммарное количество нулей в левых двух байтах не больше
+# суммарного количества нулей в правых двух байтах.
+
+from ipaddress import *
+for A in range(0, 255+1):
+    net = ip_network(f'248.112.{A}.35/255.255.255.240', 0)
+    if all( f'{ip:b}'[:16].count('0') <= f'{ip:b}'[16:].count('0') for ip in net):
+        print(A)
+
+
+
 
 
 
 # endregion Урок: *************************************************************
 # #
 # #
-# ФИПИ = [16, 22, 23, 24, 25]
+# ФИПИ = [13, 16, 22, 23, 24, 25]
 # КЕГЭ = []
 # todo на следующем уроке: 27
-# todo рассмотреть № 33418 ЕГКР 12.12.26(Уровень: Средний) + 10 минут
+# todo рассмотреть № 33418 ЕГКР 12.12.26(Уровень: Средний)

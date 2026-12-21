@@ -3159,20 +3159,3 @@ R <= 1130.
 '''
 
 
-
-
-
-cnt = 0
-from itertools import permutations
-for p in permutations('0123456789abcdef', r=3):
-    word = ''.join(p)
-    if word[0] != '0':
-        for x in '02468':
-            word = word.replace(x, '2')
-        for n in '13579':
-            word = word.replace(n, '1')
-        if '22' not in word:
-            if '11' not in word:
-                cnt += 1
-
-print(cnt)
