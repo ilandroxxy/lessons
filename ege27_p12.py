@@ -1,146 +1,229 @@
 # region Домашка: ******************************************************************
 
 
-
 # endregion Домашка: ******************************************************************
 # #
 # #
 # region Урок: ********************************************************************
 
-
-# № 29346 Открытый вариант 2026(Уровень: Базовый)
 '''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
+from itertools import product, permutations
 
-n = 5 * 1296**2021 - 4*216**2022 + 3 *36**2023 - 2*6**2024 - 2025
-n36 = convert(n, 36)
-print(len([x for x in n36 if int(x, 36) % 2 == 0]))
-print(len([x for x in n36 if x in alp[0::2]]))
-'''
+for p in product('abc', repeat=2):
+    word = ''.join(p)
+    print(p, word)
+    # ('a', 'a') aa
+    # ('a', 'b') ab
+    # ('a', 'c') ac
+    # ('b', 'a') ba
+    # ('b', 'b') bb
+    # ('b', 'c') bc
+    # ('c', 'a') ca
+    # ('c', 'b') cb
+    # ('c', 'c') cc
 
-
-# № 24629 (Уровень: Базовый)
-'''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
-
-n = 14 ** 1402 + 28 ** 501 - 14**51 - 1400
-n14 = convert(n, 14)
-print(n14.count('C'))
+for p in permutations('abc', r=3):
+    word = ''.join(p)
+    print(p, word)
+    # ('a', 'b', 'c') abc
+    # ('a', 'c', 'b') acb
+    # ('b', 'a', 'c') bac
+    # ('b', 'c', 'a') bca
+    # ('c', 'a', 'b') cab
+    # ('c', 'b', 'a') cba
 '''
 
-# № 25353 ЕГКР 13.12.25(Уровень: Базовый)
-'''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
 
+
+# № 33401 ЕГКР 12.12.26(Уровень: Базовый)
+
+# Вариант 1
+'''
+n = 0
 R = []
-for x in range(1, 27_000):
-    n = 3 * 27**9 + 2 * 27 ** 6 + 27 ** 3 - x
-    n27 = convert(n, 27)
-    if n27.count('0') == 6:
-        R.append(x)
-print(min(R))
-'''
-
-
-# № 24890 (Уровень: Базовый)
-'''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
-
-R = []
-for x in range(1, 7290):
-    n = 27**298 + 27**269 - x
-    n27 = convert(n, 27)
-    R.append(n27.count('0'))
+s = sorted('КАЧЕЛИ')
+for a in s:
+    for b in s:
+        for c in s:
+            for d in s:
+                for e in s:
+                    for f in s:
+                        word = a + b + c + d + e + f
+                        n += 1
+                        if n % 2 == 0:
+                            # if a != 'Ч' and b != 'Л':
+                            if a not in 'ЧЛ':
+                                if word.count('И') == 1:
+                                    if word.count('Л') == 2:
+                                        R.append(n)
 print(max(R))
 '''
 
 
-# № 22067 (Уровень: Средний)
-# (Д. Бахтиев) Значение выражения записали в системе счисления с основанием 17.
-# Сколько различных чётных цифр содержится в этой записи?
+# Вариант 2
 '''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
-
-n = 3 * 17**777 + 15 * 17 ** 250 - 6 * 17**100 + 2
-n17 = convert(n, 17)
-print(len(set([x for x in n17 if x in alp[0::2]])))
-'''
-
-
-# № 19484 (Уровень: Базовый)
-'''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-def convert(n, b):
-    r = ''
-    while n > 0:
-        r += alp[n % b]
-        n //= b
-    return r[::-1]
-
-n = 5 * 729 ** 2024 + 3*243**1413 - 7 * 81 ** 169 - 2 * 9 ** 107 +  3017
-n27 = convert(n, 27)
-print(sum([int(x, 27) for x in n27 if x in alp[0::2] and int(x, 27) <= 25]))
-print(sum([int(x, 27) for x in n27 if x in alp[0::2] and x <= alp[25]]))
-print(sum([int(x, 27) for x in n27 if x in alp[0::2] and x <= 'P']))
+n = 0
+R = []
+from itertools import *
+for p in product(sorted('КАЧЕЛИ'), repeat=6):
+    word = ''.join(p)
+    n += 1
+    if n % 2 == 0:
+        if word[0] not in 'ЧЛ':
+            if word.count('И') == 1:
+                if word.count('Л') == 2:
+                    R.append(n)
+print(max(R))
 '''
 
 
-# № 33407 ЕГКР 12.12.26(Уровень: Базовый)
+# № 29340 Открытый вариант 2026(Уровень: Базовый)
+# Все шестибуквенные слова, составленные из букв А, П, Р, Е, Л, Ь,
+# записаны в алфавитном порядке и пронумерованы.
+# Вот начало списка:
+# 1. АААААА
+# 2. АААААЕ
+# 3. АААААЛ
+# 4. АААААП
+# 5. АААААР
+# 6. АААААЬ
+# ……
+# Определите, под каким номером в этом списке стоит первое
+# слово с нечётным номером, которое не начинается с букв А или Л
+# и при этом содержит в своей записи не менее двух букв П.
 '''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-for x in alp[:23]:
-    A = int(f'14353{x}17', 23)
-    B = int(f'137{x}21', 23)
-    if (A + B) % 22 == 0:
-        print((A + B) // 22)
+n = 0
+R = []
+from itertools import product
+for p in product(sorted('АПРЕЛЬ'), repeat=6):
+    word = ''.join(p)
+    n += 1
+    if n % 2 != 0:
+        if word[0] not in 'АЛ':
+            if word.count('П') >= 2:
+                R.append(n)
+print(min(R))
 '''
 
 
-# № 31360 Пересдача 08.07.26(Уровень: Базовый)
+# № 21407 Досрочная волна 2025(Уровень: Базовый)
+# Виктор составляет таблицу кодовых слов для передачи сообщений,
+# каждому сообщению соответствует своё кодовое слово. В качестве
+# кодовых слов Виктор использует 5-буквенные слова, в которых
+# могут быть только буквы Д, Г, И, А, Ш, Э, причём слово не должно
+# начинаться с гласной и не должно заканчиваться согласной.
+# Сколько различных кодовых слов может использовать Виктор?
 '''
-alp = sorted('0123456789QWERTYUIOPASDFGHJKLZXCVBNM')
-for x in alp[:22]:
-    A = int(f'27{x}98966', 22)
-    B = int(f'26{x}33', 22)
-    C = int(f'522{x}5', 22)
-    if (A + B + C) % 21 == 0:
-        print((A + B + C) // 21)
+cnt = 0
+from itertools import product
+for p in product(sorted('ДГИАШЭ'), repeat=5):
+    word = ''.join(p)
+    if word[0] not in 'ИАЭ':
+        if word[-1] in 'ИАЭ':
+            cnt += 1
+print(cnt)
 '''
+
+
+# № 18942 (Уровень: Базовый)
+# (Д. Бахтиев) Дионисий составляет 6-буквенные слова из букв своего имени,
+# причём в слове обязательно должна присутствовать буква Д или буква Н,
+# но не обе сразу. Каждая из других допустимых букв может встречаться
+# в слове любое количество раз или не встречаться совсем, но при этом
+# в слове не должно быть двух одинаковых букв, стоящих рядом. Словом
+# считается любая допустимая последовательность букв, не обязательно
+# осмысленная. Сколько существует таких слов, которые может написать Дионисий?
+'''
+cnt = 0
+from itertools import product
+for p in product('ДИОНСЙ', repeat=6):
+    word = ''.join(p)
+    if ('Д' in word) + ('Н' in word) == 1:
+        if all(x * 2 not in word for x in 'ДИОНСЙ'):
+            cnt += 1
+print(cnt)
+'''
+
+
+
+
+# № 28696 (Уровень: Сложный)
+# Сколько существует чисел, четырнадцатеричная запись которых
+# содержит пять цифр, среди которых есть только две нечётные
+# цифры, причём они равны между собой и между ними стоит только одна цифра.
+'''
+cnt = 0
+alp = '0123456789ABCD'
+from itertools import product
+for p in product('0123456789ABCD', repeat=5):
+    num = ''.join(p)
+    if num[0] != '0':
+        nechet = [x for x in num if x in alp[1::2]]
+        if len(nechet) == 2:
+            if len(set(nechet)) == 1:
+                if num.rindex(nechet[0]) - num.index(nechet[0]) == 2:
+                    cnt += 1
+print(cnt)
+'''
+
+'''
+alp = '0123456789ABCD'
+print(alp[::2])  # 02468AC
+print(alp[1::2])  # 13579BD
+
+
+# i     01234
+word = '487A7'
+print(word.index('7'))  # 2
+print(word.rindex('7'))  # 4
+print(word.rindex('7') - word.index('7'))  # 2
+'''
+
+
+# № 28695 (Уровень: Базовый)
+# Сколько существует чисел, тринадцатеричная запись которых
+# содержит шесть цифр, среди которых есть только три нечётные
+# цифры, причём они равны между собой и стоят рядом.
+'''
+cnt = 0
+from itertools import product
+alp = '0123456789ABC'
+for p in product('0123456789ABC', repeat=6):
+    num = ''.join(p)
+    if num[0] != '0':
+        nechet = [x for x in num if x in alp[1::2]]
+        if len(nechet) == 3:
+            if len(set(nechet)) == 1:
+                if nechet[0] * 3 in num:
+                    print(num)
+                    cnt += 1
+print(cnt)
+'''
+
+
+
+
+
+# № 27763 Апробация 04.03.26(Уровень: Базовый)
+# Определите, сколько пятизначных чисел, записанных в семеричной
+# системе счисления, содержат ровно одну цифру 0 и не более двух цифр 1.
+
+cnt = 0
+from itertools import product
+for p in product('0123456', repeat=5):
+    num = ''.join(p)
+    if num[0] != '0':
+        if num.count('0') == 1 and num.count('1') <= 2:
+            cnt += 1
+print(cnt)
+
+
+
 
 # endregion Урок: *************************************************************
 # #
 # #
 # ФИПИ = [5, 13, 14, 15, 16, 19-21, 23, 25]
 # КЕГЭ = []
-# todo на следующем уроке:
+# todo на следующем уроке:  8, 9, 17, 24
 # Есения и Еся
